@@ -32,10 +32,12 @@ void CollisionComponent::Notify(GameEntity& entity, const std::shared_ptr<const 
 
 void CollisionComponent::DetectCollisions(GameEntity& entity)
 {
-    // Check to see if entity is making countary with the level boundary
+    // Check to see if entity is making contact with the level boundary
     if((collisionBox.x < 0) || (collisionBox.x > (GameGlobals::GameLevelWidth - collisionBox.w)) ||
         (collisionBox.y < 0) || (collisionBox.y > (GameGlobals::GameLevelHeight - collisionBox.h)))
     {
+        // When detecting collisions with the boundary, pass in the entity that owns "this" component as the "other" entity
+        //  in the CollisionEvent constructor since there is no "other" entity in the collision event. 
         Notify(entity, std::make_shared<CollisionEvent>(entity, collisionType, CollisionEnum::collisionBoundary)); 
     }
 }
